@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventMan</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <strong>EventMan</strong>
+    <nav>
+      <button type="button" data-view="events">Event</button>
+      <button type="button" data-view="mine" data-role="peserta" hidden>Pendaftaran Saya</button>
+      <button type="button" data-view="manage" data-role="admin" hidden>Kelola Event</button>
+      <button type="button" data-view="assistant">Asisten</button>
+      <button type="button" data-view="login" id="nav-login">Masuk</button>
+      <button type="button" id="logout" hidden>Keluar</button>
+    </nav>
+    <span id="who"></span>
+  </header>
+
+  <main>
+    <p id="notice" role="status" hidden></p>
+
+    <section id="view-events">
+      <h1>Daftar Event</h1>
+      <form id="filter" class="row">
+        <input name="q" placeholder="Cari nama atau deskripsi" maxlength="100">
+        <input name="location" placeholder="Tempat" maxlength="100">
+        <select name="categoryId" class="categories"><option value="">Semua kategori</option></select>
+        <button>Cari</button>
+      </form>
+      <div id="event-list"></div>
+      <div class="row" id="pager">
+        <button type="button" id="prev">Sebelumnya</button>
+        <span id="page-info"></span>
+        <button type="button" id="next">Berikutnya</button>
+      </div>
+    </section>
+
+    <section id="view-login" hidden>
+      <h1>Masuk</h1>
+      <form id="login-form" class="stack">
+        <label>Email <input name="email" type="email" required autocomplete="username"></label>
+        <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+        <button>Masuk</button>
+      </form>
+      <h2>Buat akun peserta</h2>
+      <form id="register-form" class="stack">
+        <label>Nama <input name="name" required minlength="3" maxlength="100"></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Password (min. 8, huruf dan angka) <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+        <button>Daftar akun</button>
+      </form>
+    </section>
+
+    <section id="view-registration" hidden>
+      <h1 id="registration-title">Pendaftaran</h1>
+      <form id="registration-form" class="stack">
+        <label>Nama peserta <input name="participantName" required minlength="3" maxlength="100"></label>
+        <label>Alamat peserta <textarea name="participantAddress" required minlength="5" maxlength="300"></textarea></label>
+        <label>Nomor telepon <input name="participantPhone" required pattern="\+?[0-9]{8,15}" inputmode="tel"></label>
+        <button>Simpan</button>
+      </form>
+    </section>
+
+    <section id="view-mine" hidden>
+      <h1>Pendaftaran Saya</h1>
+      <div id="mine-list"></div>
+    </section>
+
+    <section id="view-manage" hidden>
+      <h1>Kelola Event</h1>
+      <h2 id="event-form-title">Tambah event</h2>
+      <form id="event-form" class="stack">
+        <label>Nama kegiatan <input name="name" required minlength="3" maxlength="150"></label>
+        <label>Tanggal pelaksanaan <input name="eventDate" type="datetime-local" required></label>
+        <label>Tempat <input name="location" required minlength="3" maxlength="200"></label>
+        <label>Kuota peserta <input name="quota" type="number" required min="1" max="100000"></label>
+        <label>Kategori <select name="categoryId" class="categories" required><option value="">Pilih kategori</option></select></label>
+        <label>Deskripsi <textarea name="description" required minlength="10" maxlength="2000" rows="4"></textarea></label>
+        <div class="row">
+          <button>Simpan</button>
+          <button type="button" id="event-reset">Batal</button>
+        </div>
+      </form>
+      <h2>Tambah kategori</h2>
+      <form id="category-form" class="row">
+        <input name="name" required minlength="3" maxlength="50" placeholder="Nama kategori">
+        <button>Tambah</button>
+      </form>
+      <h2>Semua event</h2>
+      <div id="manage-list"></div>
+      <div id="participants"></div>
+    </section>
+
+    <section id="view-assistant" hidden>
+      <h1>Asisten EventMan</h1>
+      <p>Contoh: "event terdekat", "event kategori workshop", "bagaimana cara membatalkan pendaftaran".</p>
+      <div id="chat-log" aria-live="polite"></div>
+      <form id="chat-form" class="row">
+        <input name="message" required minlength="2" maxlength="300" placeholder="Tulis pertanyaan" autocomplete="off">
+        <button>Kirim</button>
+      </form>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
