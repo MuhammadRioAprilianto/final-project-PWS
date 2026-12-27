@@ -153,3 +153,9 @@ dan hanya 50 event mendatang terdekat yang diberikan ke model. Yang dikirim ke G
 serta nama/waktu/tempat event yang diikuti pengguna. Periksa ketentuan penggunaan data pada paket Gemini Anda.
 
 Deployment: lihat [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Panduan demo: [docs/DEMO.md](docs/DEMO.md).
+
+Use case diagram:
+<img width="430" height="317" alt="image" src="https://github.com/user-attachments/assets/97544a89-8e06-4d03-96d2-d931d041829b" />
+
+Entity relational diagram:
+<img width="2480" height="1500" alt="EventMan-ERD" src="https://github.com/user-attachments/assets/50f22fa2-b9f1-4713-b42d-e3ab52a5ee33" />
