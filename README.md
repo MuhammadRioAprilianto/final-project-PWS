@@ -155,6 +155,7 @@ serta nama/waktu/tempat event yang diikuti pengguna. Periksa ketentuan penggunaa
 Deployment: lihat [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Panduan demo: [docs/DEMO.md](docs/DEMO.md).
 
 Use case diagram:
+
 <img width="430" height="317" alt="image" src="https://github.com/user-attachments/assets/97544a89-8e06-4d03-96d2-d931d041829b" />
 
 Entity relational diagram:
